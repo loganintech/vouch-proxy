@@ -243,6 +243,12 @@ type PTokens struct {
 	PIdToken     string
 }
 
+// DiscordGuild deserializes values from the Discord Guild Object: https://discord.com/developers/docs/resources/user#get-current-user-guilds
+type DiscordGuild struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+}
+
 // DiscordUser deserializes values from the Discord User Object: https://discord.com/developers/docs/resources/user#user-object-user-structure
 type DiscordUser struct {
 	Id            string `json:"id"`

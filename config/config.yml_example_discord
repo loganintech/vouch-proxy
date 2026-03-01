@@ -18,6 +18,12 @@ vouch:
     # If discord_use_ids is set to true, you must use the user's ID
     - 12345678901234567
 
+  # teamWhiteList is a list of Discord guild (server) IDs
+  # any member of a listed guild will be authorized
+  # the 'guilds' scope is automatically added when teamWhiteList is configured
+  # teamWhiteList:
+  #   - 123456789012345678
+
   cookie:
     # allow the jwt/cookie to be set into http://yourdomain.com (defaults to true, requiring https://yourdomain.com)
     secure: false

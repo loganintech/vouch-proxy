@@ -81,5 +81,38 @@ func (Provider) GetUserInfo(r *http.Request, user *structs.User, customClaims *s
 	}
 	user.Email = dUser.Email
 
+	if len(cfg.Cfg.TeamWhiteList) > 0 {
+		if err := getGuildMemberships(client, user); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
+func getGuildMemberships(client *http.Client, user *structs.User) error {
+	resp, err := client.Get("https://discord.com/api/users/@me/guilds")
+	if err != nil {
+		return err
+	}
+	defer resp.Body.Close()
+	data, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return err
+	}
+	log.Infof("Discord guilds body: %s", string(data))
+
+	var guilds []structs.DiscordGuild
+	if err := json.Unmarshal(data, &guilds); err != nil {
+		return err
+	}
+
+	for _, guild := range guilds {
+		for _, teamID := range cfg.Cfg.TeamWhiteList {
+			if guild.ID == teamID {
+				user.TeamMemberships = append(user.TeamMemberships, guild.ID)
+			}
+		}
+	}
 	return nil
 }

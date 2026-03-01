@@ -296,6 +296,10 @@ func setDefaultsDiscord() {
 		//Required for UserInfo URL
 		//https://discord.com/developers/docs/resources/user#get-current-user
 		GenOAuth.Scopes = []string{"identify", "email"}
+
+		if len(Cfg.TeamWhiteList) > 0 {
+			GenOAuth.Scopes = append(GenOAuth.Scopes, "guilds")
+		}
 	}
 	GenOAuth.CodeChallengeMethod = "S256"
 }
